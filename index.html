@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Étudiante Génie Informatique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+     :root {
+      --bg: #faf9f7;
+      --bg2: #f3f0eb;
+      --card: #ffffff;
+      --border: #e8e2d9;
+      --accent: #c96b3f;
+      --accent2: #4f7a9e;
+      --accent3: #6b9e7a;
+      --text: #1e1c1a;
+      --muted: #8a8380;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 3rem;
+      background: rgba(250,249,247,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: .78rem; font-weight: 500;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 3rem 4rem;
+      gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-text { animation: fadeUp .8s ease both; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #fde8dc; color: var(--accent);
+      padding: .35rem .9rem; border-radius: 50px;
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.7); }
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.1; font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero-name span { color: var(--accent); font-style: italic; }
+    .hero-title-line {
+      font-size: 1rem; color: var(--muted);
+      font-weight: 400; margin-bottom: 1.8rem;
+    }
+    .hero-desc {
+      color: var(--muted); line-height: 1.85;
+      max-width: 36rem; margin-bottom: 2.5rem;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      padding: .75rem 1.8rem;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 6px;
+      font-family: var(--sans); font-size: .8rem;
+      font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: #b55a30; transform: translateY(-1px); }
+    .btn-outline {
+      padding: .75rem 1.8rem;
+      background: transparent; color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 6px; font-family: var(--sans);
+      font-size: .8rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; transition: border-color .2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-visual {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 1.5rem; animation: fadeUp .9s .1s ease both;
+    }
+    .avatar-frame {
+      width: 260px; height: 310px;
+      background: linear-gradient(145deg, #fde8dc 0%, #e8f0f8 100%);
+      border-radius: 140px 140px 80px 80px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      border: 3px solid var(--border);
+    }
+    .avatar-initials {
+      font-family: var(--serif);
+      font-size: 5rem; font-weight: 700;
+      color: var(--accent); opacity: .4;
+    }
+    .avatar-label {
+      position: absolute; bottom: 1rem;
+      font-size: .7rem; color: var(--muted);
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    .avatar-tag {
+      position: absolute; top: 1.2rem; right: -1rem;
+      background: var(--accent); color: #fff;
+      padding: .3rem .8rem; border-radius: 20px;
+      font-size: .7rem; font-weight: 600;
+      transform: rotate(6deg);
+    }
+    .floating-chips { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; }
+    .chip {
+      padding: .4rem .9rem; border-radius: 50px;
+      font-size: .72rem; font-weight: 500;
+      border: 1.5px solid var(--border); background: var(--card);
+      color: var(--text);
+    }
+    .chip-accent { background: #fde8dc; border-color: #f5c9b3; color: var(--accent); }
+    .chip-blue { background: #e4eef6; border-color: #b5cfe0; color: var(--accent2); }
+    .chip-green { background: #e4f0e9; border-color: #b5d4be; color: var(--accent3); }
+
+    /* ── SECTIONS ── */
+    .section-wrapper { max-width: 1200px; margin: 0 auto; padding: 5rem 3rem; }
+    .section-tag {
+      font-size: .7rem; font-weight: 600;
+      letter-spacing: .25em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700; line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-sep {
+      width: 48px; height: 3px; background: var(--accent);
+      border-radius: 2px; margin-bottom: 2.5rem;
+    }
+
+    /* ── À PROPOS ── */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.9; }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+    .info-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .info-pill {
+      display: flex; align-items: center; gap: .4rem;
+      padding: .45rem 1rem; border-radius: 50px;
+      background: var(--card); border: 1.5px solid var(--border);
+      font-size: .78rem; font-weight: 500; color: var(--text);
+    }
+    .pill-icon { font-size: 1rem; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 1.4rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2.4rem; font-weight: 700;
+      color: var(--accent); line-height: 1;
+    }
+    .stat-label { font-size: .72rem; color: var(--muted); margin-top: .3rem; }
+
+    /* ── COMPÉTENCES ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .skill-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 1.8rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .skill-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+    .skill-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1rem;
+    }
+    .icon-orange { background: #fde8dc; }
+    .icon-blue { background: #e4eef6; }
+    .icon-green { background: #e4f0e9; }
+    .icon-purple { background: #ece8f8; }
+    .skill-card-title { font-weight: 600; margin-bottom: .8rem; font-size: .95rem; }
+    .skill-list { list-style: none; }
+    .skill-list li {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .82rem; color: var(--muted); padding: .25rem 0;
+    }
+    .skill-list li::before {
+      content: '';
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+    }
+
+    /* ── PROJETS ── */
+    #projects { background: var(--bg2); }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .project-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      transition: transform .2s, box-shadow .2s; cursor: pointer;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.08); }
+    .project-thumb {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative;
+    }
+    .thumb-figma { background: linear-gradient(135deg, #fff3f0 0%, #ffe4de 100%); }
+    .thumb-canva { background: linear-gradient(135deg, #f0f4ff 0%, #e4eef8 100%); }
+    .thumb-web { background: linear-gradient(135deg, #f0f8f4 0%, #e4f0e9 100%); }
+    .thumb-data { background: linear-gradient(135deg, #fdf4e4 0%, #fde8dc 100%); }
+    .project-body { padding: 1.4rem; }
+    .project-num { font-size: .68rem; font-weight: 600; letter-spacing: .15em; color: var(--muted); text-transform: uppercase; margin-bottom: .4rem; }
+    .project-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: .5rem; font-weight: 700; }
+    .project-desc { font-size: .82rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .ptag {
+      padding: .22rem .7rem; border-radius: 50px;
+      font-size: .68rem; font-weight: 500;
+      border: 1px solid var(--border); color: var(--muted);
+      background: var(--bg);
+    }
+    .ptag-hot { background: #fde8dc; border-color: #f5c9b3; color: var(--accent); }
+
+    /* ── OUTILS DESIGN ── */
+    .tools-row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .tool-badge {
+      flex: 1; min-width: 200px;
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 1.6rem 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: transform .2s;
+    }
+    .tool-badge:hover { transform: translateY(-2px); }
+    .tool-emoji { font-size: 2.2rem; }
+    .tool-name { font-weight: 600; font-size: 1rem; }
+    .tool-desc { font-size: .78rem; color: var(--muted); margin-top: .2rem; }
+    .tool-level {
+      margin-top: .6rem; display: flex; gap: 4px;
+    }
+    .dot-fill { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .dot-empty { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg2); }
+    .contact-inner { text-align: center; max-width: 600px; margin: 0 auto; }
+    .contact-desc { color: var(--muted); margin: 1rem 0 2.5rem; line-height: 1.85; }
+    .contact-cards { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .contact-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 1.2rem 1.6rem;
+      display: flex; align-items: center; gap: .7rem;
+      font-size: .85rem; transition: border-color .2s;
+      cursor: pointer;
+    }
+    .contact-card:hover { border-color: var(--accent); }
+    .contact-card-icon { font-size: 1.3rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      text-align: center;
+      font-size: .78rem; color: var(--muted);
+    }
+    footer strong { color: var(--accent); font-style: italic; font-family: var(--serif); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+      .hero-visual { order: -1; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .section-wrapper { padding: 4rem 1.5rem; }
+    }
+    @media (max-width: 540px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">SIEGNON ZEMA MURIEL STELA ✦</div>
+    <div class="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#skills">Compétences</a>
+      <a href="#projects">Projets</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Disponible pour des collaborations
+      </div>
+      <h1 class="hero-name">
+        Créative,<br>
+        <span>Curieuse</span><br>
+        & Passionnée
+      </h1>
+      <p class="hero-title-line">
+        Étudiante en Génie Informatique · IUT de Douala · 17 ans
+      </p>
+      <p class="hero-desc">
+        Je suis en première année de génie informatique et je combine l'analyse technique 
+        avec une vraie sensibilité visuelle — je crée des designs qui parlent 
+        autant qu'ils fonctionnent.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">Voir mes réalisations</a>
+        <a href="#contact" class="btn-outline">Me contacter</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-frame">
+        <div class="avatar-initials">STELLA</div>
+        <div class="avatar-label">📍 Douala, Cameroun</div>
+        <div class="avatar-tag">17 ans 🎓</div>
+      </div>
+      <div class="floating-chips">
+        <span class="chip chip-accent">🎨 Figma</span>
+        <span class="chip chip-blue">💡 Canva</span>
+        <span class="chip">🖥️ HTML/CSS</span>
+        <span class="chip chip-green">📐 UI Design</span>
+        <span class="chip">🎓 Génie Info</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="about">
+    <div class="section-wrapper">
+      <p class="section-tag reveal">01 — À propos</p>
+      <h2 class="section-title reveal">Qui suis-je ?</h2>
+      <div class="section-sep reveal"></div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Je m'appelle <strong>Muriel</strong>, j'ai <strong>17 ans</strong> 
+            et je suis étudiante en <strong>première année de Génie Informatique</strong> 
+            à l'IUT de Douala.
+          </p>
+          <p>
+            Ma grande passion ? Le <strong>design graphique et UI</strong>. 
+            Je suis convaincue que la technologie doit être belle autant qu'utile — 
+            et c'est cette vision qui guide chacun de mes projets.
+          </p>
+          <p>
+            Je maîtrise <strong>Figma</strong> pour le design d'interfaces et 
+            <strong>Canva</strong> pour la communication visuelle. En parallèle, 
+            j'apprends le développement web, les algorithmes et les bases de données et je parle le française et l'anglais de manière fluide.
+          </p>
+          <p>
+            Je cherche à grandir, collaborer et créer des choses qui ont du sens.
+          </p>
+          <div class="info-pills">
+            <span class="info-pill"><span class="pill-icon">📍</span> Douala, Cameroun</span>
+            <span class="info-pill"><span class="pill-icon">🎓</span> IUT de Douala</span>
+            <span class="info-pill"><span class="pill-icon">🌱</span> 1ère année</span>
+            <span class="info-pill"><span class="pill-icon">💬</span> Français / Anglais</span>
+          </div>
+        </div>
+        <div class="stats-grid reveal">
+          <div class="stat-card">
+            <div class="stat-num">1ère</div>
+            <div class="stat-label">Année de Génie Info</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">2+</div>
+            <div class="stat-label">Outils design maîtrisés</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">17</div>
+            <div class="stat-label">Ans, pleine d'ambition</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Idées créatives</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section id="skills">
+    <div class="section-wrapper">
+      <p class="section-tag reveal">02 — Compétences</p>
+      <h2 class="section-title reveal">Ce que je sais faire</h2>
+      <div class="section-sep reveal"></div>
+
+      <!-- Outils phares -->
+      <div class="tools-row reveal" style="margin-bottom: 2rem;">
+        <div class="tool-badge">
+          <div class="tool-emoji">🎨</div>
+          <div>
+            <div class="tool-name">Figma</div>
+            <div class="tool-desc">Design UI, prototypes, composants</div>
+            <div class="tool-level">
+              <div class="dot-fill"></div>
+              <div class="dot-fill"></div>
+              <div class="dot-fill"></div>
+              <div class="dot-fill"></div>
+              <div class="dot-empty"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-badge">
+          <div class="tool-emoji">💡</div>
+          <div>
+            <div class="tool-name">Canva</div>
+            <div class="tool-desc">Affiches, présentations, visuels</div>
+            <div class="tool-level">
+              <div class="dot-fill"></div>
+              <div class="dot-fill"></div>
+              <div class="dot-fill"></div>
+              <div class="dot-fill"></div>
+              <div class="dot-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-badge">
+          <div class="tool-emoji">🖥️</div>
+          <div>
+            <div class="tool-name">HTML / CSS</div>
+            <div class="tool-desc">Pages web, mise en page, style</div>
+            <div class="tool-level">
+              <div class="dot-fill"></div>
+              <div class="dot-fill"></div>
+              <div class="dot-fill"></div>
+              <div class="dot-empty"></div>
+              <div class="dot-empty"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grille compétences -->
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon icon-orange">🎨</div>
+          <div class="skill-card-title">UI / UX Design</div>
+          <ul class="skill-list">
+            <li>Wireframes et maquettes</li>
+            <li>Prototypes interactifs</li>
+            <li>Composants réutilisables</li>
+            <li>Design responsive</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon icon-blue">🖥️</div>
+          <div class="skill-card-title">Développement Web</div>
+          <ul class="skill-list">
+            <li>HTML5 structuré</li>
+            <li>CSS3 & animations</li>
+            <li>Bases de JavaScript</li>
+            <li>Notions d'algorithmique</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon icon-green">📊</div>
+          <div class="skill-card-title">Communication visuelle</div>
+          <ul class="skill-list">
+            <li>Affiches & flyers</li>
+            <li>Présentations percutantes</li>
+            <li>Identité visuelle</li>
+            <li>Choix typographiques</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon icon-purple">🧠</div>
+          <div class="skill-card-title">Informatique théorique</div>
+          <ul class="skill-list">
+            <li>Algorithmique (en cours)</li>
+            <li>Bases de données</li>
+            <li>Logique & mathématiques</li>
+            <li>Architecture systèmes</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon icon-orange">🤝</div>
+          <div class="skill-card-title">Soft skills</div>
+          <ul class="skill-list">
+            <li>Créativité & curiosité</li>
+            <li>Travail en équipe</li>
+            <li>Résolution de problèmes</li>
+            <li>Apprentissage rapide</li>
+          </ul>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon icon-blue">🌍</div>
+          <div class="skill-card-title">Langues</div>
+          <ul class="skill-list">
+            <li>Français (langue maternelle)</li>
+            <li>Anglais (en progression)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projects">
+    <div class="section-wrapper">
+      <p class="section-tag reveal">03 — Projets</p>
+      <h2 class="section-title reveal">Mes réalisations</h2>
+      <div class="section-sep reveal"></div>
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-thumb thumb-figma">🎨</div>
+          <div class="project-body">
+            <div class="project-num">001 — Design</div>
+            <h3 class="project-title">Application mobile — Maquette UI</h3>
+            <p class="project-desc">
+              Conception d'une interface mobile complète sur Figma : écrans d'accueil, 
+              navigation, composants réutilisables et prototype cliquable.
+            </p>
+            <div class="project-tags">
+              <span class="ptag ptag-hot">Figma</span>
+              <span class="ptag">UI Design</span>
+              <span class="ptag">Prototype</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb thumb-canva">💡</div>
+          <div class="project-body">
+            <div class="project-num">002 — Communication</div>
+            <h3 class="project-title">Campagne visuelle — IUT Douala</h3>
+            <p class="project-desc">
+              Création d'affiches, flyers et visuels réseaux sociaux pour un événement 
+              étudiant avec une charte graphique cohérente sur Canva.
+            </p>
+            <div class="project-tags">
+              <span class="ptag ptag-hot">Canva</span>
+              <span class="ptag">Identité visuelle</span>
+              <span class="ptag">Affiches</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb thumb-web">🖥️</div>
+          <div class="project-body">
+            <div class="project-num">003 — Web</div>
+            <h3 class="project-title">Site vitrine — Projet HTML/CSS</h3>
+            <p class="project-desc">
+              Développement d'une page web statique pour un projet académique : 
+              structure HTML sémantique, mise en page CSS et responsive design.
+            </p>
+            <div class="project-tags">
+              <span class="ptag ptag-hot">HTML</span>
+              <span class="ptag">CSS</span>
+              <span class="ptag">Responsive</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb thumb-data">📐</div>
+          <div class="project-body">
+            <div class="project-num">004 — Académique</div>
+            <h3 class="project-title">Présentation de soutenance</h3>
+            <p class="project-desc">
+              Réalisation d'une présentation visuelle soignée pour un exposé académique — 
+              mise en page, hiérarchie visuelle et storytelling.
+            </p>
+            <div class="project-tags">
+              <span class="ptag ptag-hot">Canva</span>
+              <span class="ptag">Figma</span>
+              <span class="ptag">Présentation</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-wrapper">
+      <div class="contact-inner">
+        <p class="section-tag reveal">04 — Contact</p>
+        <h2 class="section-title reveal">Travaillons ensemble !</h2>
+        <div class="section-sep reveal" style="margin: 0 auto 1rem;"></div>
+        <p class="contact-desc reveal">
+          Tu as un projet de design, une idée à mettre en forme, ou tu veux juste discuter ?
+          Je suis toujours partante pour collaborer et apprendre !
+        </p>
+        <div class="contact-cards reveal">
+          <a href="mailto:murielzema@gmail.com" class="contact-card">
+            <span class="contact-card-icon">📧</span>
+            <span>murielzema@gmail.com</span>
+          </a>
+          <a href="#" class="contact-card">
+            <span class="contact-card-icon">🔗</span>
+            <span>LinkedIn</span>
+          </a>
+          <a href="#" class="contact-card">
+            <span class="contact-card-icon">🎨</span>
+            <span>Behance / Figma</span>
+          </a>
+        </div>
+        <a href="mailto:murielzema@gmail.com" class="btn-primary reveal">Envoyer un message ✉️</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Conçu avec ❤️ par <strong>Muriel</strong> — Étudiante en Génie Informatique, IUT de Douala · 2025</p>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 70);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
